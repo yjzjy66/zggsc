@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&display=swap');
+/* 全局重置 中式古风诗词雅致风 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", "PingFang SC", "思源宋体", "Microsoft YaHei", serif;
+}
+
+:root {
+    --main-color: #4a5c58;
+    --light-color: #e6ebe9;
+    --text-color: #2c2c2c;
+    --gray-color: #777;
+    --card-bg: #ffffff;
+    --border-color: #d8dfdc;
+}
+
+body {
+    background-color: #f3f5f4;
+    color: var(--text-color);
+    line-height: 1.8;
+    padding-bottom: 60px;
+}
+
+/* 顶部简约LOGO栏 */
+.top-header {
+    width: 100%;
+    padding: 24px 0;
+    text-align: center;
+    background: transparent;
+    margin-bottom: 40px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.site-logo {
+    font-family: "Ma Shan Zheng", cursive, serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--main-color);
+    letter-spacing: 8px;
+}
+
+/* 侧边悬浮导航 古风竖排 */
+.side-nav {
+    position: fixed;
+    top: 50%;
+    right: 30px;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.side-nav a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-size: 15px;
+    padding: 8px 12px;
+    border-radius: 30px;
+    border: 1px solid var(--border-color);
+    background: rgba(74, 92, 88, 0.08);
+    transition: all 0.3s ease;
+    writing-mode: vertical-rl;
+    letter-spacing: 2px;
+}
+
+.side-nav a:hover {
+    background: var(--main-color);
+    color: #fff;
+    border-color: var(--main-color);
+}
+
+/* 容器居中 */
+.container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* 大标题 */
+.page-title {
+    font-family: "Ma Shan Zheng", cursive, serif;
+    text-align: center;
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--main-color);
+    margin-bottom: 35px;
+    letter-spacing: 3px;
+}
+
+/* 卡片全新古风样式 */
+.card {
+    background: var(--card-bg);
+    padding: 32px;
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.04);
+    margin-bottom: 25px;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 36px rgba(0,0,0,0.06);
+}
+
+.card h3 {
+    font-family: "ZCOOL XiaoWei", serif;
+    color: var(--main-color);
+    margin-bottom: 15px;
+    font-weight: 500;
+    font-size: 18px;
+    letter-spacing: 2px;
+}
+
+/* 首页hero区域 */
+.hero {
+    text-align: center;
+    padding: 40px 20px;
+    margin-bottom: 30px;
+}
+
+.hero h1 {
+    font-family: "Ma Shan Zheng", cursive, serif;
+    font-size: 32px;
+    font-weight: 400;
+    color: var(--main-color);
+    margin-bottom: 20px;
+    letter-spacing: 4px;
+}
+
+.hero p {
+    font-size: 16px;
+    color: var(--gray-color);
+    line-height: 2;
+}
+
+/* 底部 */
+footer {
+    text-align: center;
+    margin-top: 60px;
+    color: var(--gray-color);
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+ul {
+    padding-left: 20px;
+    color: var(--text-color);
+}

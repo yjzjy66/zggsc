@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>诗词交流留言</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .publish-box {
+            background: #fff;
+            padding: 32px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.04);
+            margin-bottom: 30px;
+        }
+        .publish-box textarea {
+            width: 100%;
+            height: 120px;
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            resize: none;
+            font-size: 15px;
+            outline: none;
+            margin-bottom: 15px;
+            background: #f9faf9;
+        }
+        .publish-box button {
+            background: #4a5c58;
+            color: white;
+            border: none;
+            padding: 10px 26px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: 0.3s ease;
+        }
+        .publish-box button:hover {
+            background: #3b4a47;
+        }
+        .message-item {
+            background: #fff;
+            padding: 24px;
+            border-radius: 18px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 18px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+        }
+        .message-time {
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 10px;
+        }
+        .message-content {
+            font-size: 15px;
+            color: #2c2c2c;
+            line-height: 1.8;
+        }
+        .empty-tip {
+            text-align: center;
+            color: #777;
+            padding: 40px;
+            font-size: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-header">
+    <div class="site-logo">中国古诗词分享讨论馆</div>
+</div>
+
+<div class="side-nav">
+    <a href="index.html">首页</a>
+    <a href="healing.html">诗词荟萃</a>
+    <a href="message.html">交流留言</a>
+</div>
+
+<div class="container">
+    <h2 class="page-title">诗词交流留言板</h2>
+
+    <div class="publish-box">
+        <textarea id="msgContent" placeholder="匿名写下诗词感悟、心得体会、喜爱名篇，与同好交流～"></textarea>
+        <button onclick="publishMessage()">发布留言（匿名）</button>
+    </div>
+
+    <div id="messageList">
+        <div class="empty-tip">暂无交流留言，快来留下你的诗词感悟～</div>
+    </div>
+</div>
+
+<footer>
+    古韵诗词 | 共赏千年风雅
+</footer>
+
+<script>
+    window.onload = function() {
+        renderMessages();
+    };
+    function publishMessage() {
+        let content = document.getElementById('msgContent').value.trim();
+        if (!content) {
+            alert('请输入你的诗词感悟再发布～');
+            return;
+        }
+        let msg = { content, time: getNowTime() };
+        let messages = JSON.parse(localStorage.getItem('healingMessages') || '[]');
+        messages.unshift(msg);
+        localStorage.setItem('healingMessages', JSON.stringify(messages));
+        document.getElementById('msgContent').value = '';
+        renderMessages();
+    }
+    function renderMessages() {
+        let list = document.getElementById('messageList');
+        let messages = JSON.parse(localStorage.getItem('healingMessages') || '[]');
+        if (messages.length === 0) {
+            list.innerHTML = '<div class="empty-tip">暂无交流留言，快来留下你的诗词感悟～</div>';
+            return;
+        }
+        let html = '';
+        messages.forEach(item => {
+            html += `
+      <div class="message-item">
+        <div class="message-time">${item.time}</div>
+        <div class="message-content">${item.content}</div>
+      </div>
+    `;
+        });
+        list.innerHTML = html;
+    }
+    function getNowTime(){
+        let d = new Date();
+        let y = d.getFullYear();
+        let m = (d.getMonth()+1).toString().padStart(2,'0');
+        let day = d.getDate().toString().padStart(2,'0');
+        let h = d.getHours().toString().padStart(2,'0');
+        let mi = d.getMinutes().toString().padStart(2,'0');
+        return `${y}-${m}-${day} ${h}:${mi}`;
+    }
+</script>
+
+</body>
+</html>
